@@ -22,7 +22,3 @@ Conceito de arquitetura medalhão. Basicamente estruturado em tes níveis de dat
 Bronze - Camada que recebe dados brutos. Seja em formato Parquet, Json, CSVs e afins. Ele também armazena o dado original para auditoria.
 Silver - Camada/Schema em que os dados são tratados, processo de ETL ocorre e regras são definidas para estes tatamentos
 Gold - Camada onde datasets são disponibilizados para consumo por diferentes times, com tabelas estruturadas, dados limpos e confiáveis com alta qualidade.
-
-## GITIGNORE
-
-Peça muito importante que faz com que o GitHub ignore este arquivo na hospedagem dos códigos. Onde normalmente salvamos chaves de APIs e Tokens de acessos
