@@ -1,0 +1,28 @@
+# COMO ESTÁ FUNCIONANDO O PROJETO
+
+O projeto inclui aprendizado em engenharia de dados passando por todas as ferramentas utilizadas no mercado como Git, GitHub, Pyspark, Python, SQL e Databricks, além de passar por arquitetura de dados.
+
+## A ARQUITETURA
+
+1 - Sensor: Utilizado Python para enviar enventos (ingestão ao banco) simulando equipamento de telemetria instalado em um veículo. Todos os dados são fictícios e aleatórios.
+
+2 - Os dados são enviados ao databricks seguindo no catálogo > Workspace > bronze. A escolha do databrick se deu pela facilidade de armazenamento entre Data Lake e Warehouse. E arquivos salvos em Volumes, dentro do Schema bronze, baseado em arquitetura medalhão.
+
+3 - No Workspace é utilizado frota-telemetria para a escrita de códigos python e manipulação dos dados em SQL, bem como criação das tabelas. O Git e GitHub fará o versionamento e README do projeto
+
+4 - Com os dados estruturados, será disponibilizado no database silver e aqui a análise exploratório, combinando aqui um pouuco de analytics e datasciense para tatamento destes dados e criação de tabelas dentro do contexto das regras de negócio (simulando uma empresa de fornecimento de dados IoT tetemetria)
+
+5 - Os dados serão migrados o schema gold, nosso database disponibilizado para consumo entre os analistas e cienttidas de dados da empresa.
+
+6 - Os dashaboards serão criados baseados na camada gold, com os dados já tratados e estrutuados, o que não impede novos tatamentos e carregamento de dados para o dashboard, respondendo aos principais requisitos de negócio do setor de frotas e segurança operacional.
+
+## BRONZE, SILVER E GOLD
+
+Conceito de arquitetura medalhão. Basicamente estruturado em tes níveis de database para disponibilização onde:
+Bronze - Camada que recebe dados brutos. Seja em formato Parquet, Json, CSVs e afins. Ele também armazena o dado original para auditoria.
+Silver - Camada/Schema em que os dados são tratados, processo de ETL ocorre e regras são definidas para estes tatamentos
+Gold - Camada onde datasets são disponibilizados para consumo por diferentes times, com tabelas estruturadas, dados limpos e confiáveis com alta qualidade.
+
+## GITIGNORE
+
+Peça muito importante que faz com que o GitHub ignore este arquivo na hospedagem dos códigos. Onde normalmente salvamos chaves de APIs e Tokens de acessos
