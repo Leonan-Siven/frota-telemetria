@@ -18,10 +18,14 @@ O projeto inclui aprendizado em engenharia de dados passando por todas as ferram
 
 ## BRONZE, SILVER E GOLD
 
-Conceito de arquitetura medalhão. Basicamente estruturado em três níveis de database para disponibilização onde:
-Bronze - Camada que recebe dados brutos. Database com estrutura da tabela delta que é composta em autolader do Volume (Seja em formato Parquet, Json, CSVs e afins). Ele também armazena o dado original para auditoria.
-Silver - Camada/Schema em que os dados são tratados, processo de ETL ocorre e regras são definidas para estes tratamentos
-Gold - Camada onde datasets são disponibilizados para consumo por diferentes times, com tabelas estruturadas, dados limpos e confiáveis com alta qualidade.
+Conceito de arquitetura medalhão.
+Basicamente estruturado em três níveis de database para disponibilização onde:
+
+> > Bronze - Camada que recebe dados brutos. Database com estrutura da tabela delta que é composta em autolader do Volume (Seja em formato Parquet, Json, CSVs e afins). Ele também armazena o dado original para auditoria.
+
+> > Silver - Camada/Schema em que os dados são tratados, processo de ETL ocorre e regras são definidas para estes tratamentos
+
+> > Gold - Camada onde datasets são disponibilizados para consumo por diferentes times, com tabelas estruturadas, dados limpos e confiáveis com alta qualidade.
 
 ## WORKSPACE x CATALOG
 
