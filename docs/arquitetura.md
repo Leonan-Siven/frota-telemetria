@@ -4,21 +4,26 @@ O projeto inclui aprendizado em engenharia de dados passando por todas as ferram
 
 ## A ARQUITETURA
 
-1 - Sensor: Utilizado Python para enviar enventos (ingestão ao banco) simulando equipamento de telemetria instalado em um veículo. Todos os dados são fictícios e aleatórios.
+1 - Sensor: Utilizado Python para enviar enventos à landig (volume do catálogo) simulando equipamento de telemetria instalado em um veículo. Todos os dados são fictícios e aleatórios.
 
-2 - Os dados são enviados ao databricks seguindo no catálogo > Workspace > bronze. A escolha do databrick se deu pela facilidade de armazenamento entre Data Lake e Warehouse. E arquivos salvos em Volumes, dentro do Schema bronze, baseado em arquitetura medalhão.
+2 - Os dados são enviados ao databricks seguindo no catálogo > workspace.bronze > volume (anding) > autoloader > tabela delta da bronze. A escolha do databrick se deu pela facilidade de armazenamento entre Data Lake e Warehouse. E arquivos salvos em Volumes, dentro do Schema bronze, baseado em arquitetura medalhão.
 
-3 - No Workspace é utilizado frota-telemetria para a escrita de códigos python e manipulação dos dados em SQL, bem como criação das tabelas. O Git e GitHub fará o versionamento e README do projeto
+3 - No Workspace é utilizado frota-telemetria para a escrita de códigos python e manipulação dos dados em SQL, bem como criação das tabelas. O Git e GitHub fará o versionamento e README do projeto.
 
-4 - Com os dados estruturados, será disponibilizado no database silver e aqui a análise exploratório, combinando aqui um pouuco de analytics e datasciense para tatamento destes dados e criação de tabelas dentro do contexto das regras de negócio (simulando uma empresa de fornecimento de dados IoT tetemetria)
+4 - Com os dados recebidos, são tratados, na workspace.silver, como limpeza, enriquecimento, duplicados, tipagem, padronização e aplicação de merge (simulando uma empresa de fornecimento de dados IoT tetemetria).
 
-5 - Os dados serão migrados o schema gold, nosso database disponibilizado para consumo entre os analistas e cienttidas de dados da empresa.
+5 - Os dados são disponibilizados no schema da gold, workspace.gold, nosso database confiável disponibilizado para consumo entre os analistas e cientistas de dados da empresa.
 
 6 - Os dashaboards serão criados baseados na camada gold, com os dados já tratados e estrutuados, o que não impede novos tatamentos e carregamento de dados para o dashboard, respondendo aos principais requisitos de negócio do setor de frotas e segurança operacional.
 
 ## BRONZE, SILVER E GOLD
 
 Conceito de arquitetura medalhão. Basicamente estruturado em tes níveis de database para disponibilização onde:
-Bronze - Camada que recebe dados brutos. Seja em formato Parquet, Json, CSVs e afins. Ele também armazena o dado original para auditoria.
+Bronze - Camada que recebe dados brutos. Database com estrutura da tabela delta que é composta em autolader do Volume (Seja em formato Parquet, Json, CSVs e afins). Ele também armazena o dado original para auditoria.
 Silver - Camada/Schema em que os dados são tratados, processo de ETL ocorre e regras são definidas para estes tatamentos
 Gold - Camada onde datasets são disponibilizados para consumo por diferentes times, com tabelas estruturadas, dados limpos e confiáveis com alta qualidade.
+
+## WORKSPACE x CATALOG
+
+No Databricks, WORKSPACE é o espaço de trabalho onde setamos as configuraçoes dos databases. Escrevemos os códigos como Python ou SQL para criação de tabelas e tratamento de dados.
+Já o CATALOG, é onde estão os dados. Apesar de conter um nome chamado workspace, é um espaço de trabalho dentro do catálogo, mas onde estao nossos database, tabelas e volumes.
